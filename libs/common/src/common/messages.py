@@ -1,6 +1,6 @@
 from typing import ClassVar
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
 
 class Message(BaseModel):
@@ -31,10 +31,21 @@ class BoundingBox(BaseModel):
     height: int
 
 
+class FaceLandmarks(BaseModel):
+    # Full-frame pixel coordinates, in YuNet order; never crop-relative.
+    points: list[tuple[FiniteFloat, FiniteFloat]] = Field(min_length=5, max_length=5)
+
+
 class Face(BaseModel):
     bbox: BoundingBox
-    # Вырезанное лицо, если cv-service сохраняет кропы.
+    landmarks: FaceLandmarks | None = None
+    det_score: float | None = Field(default=None, ge=0, le=1)
+    # Готовый RGB-кроп (PNG без потерь), который cv-service подготовил через prepare_face.
+    # crop_mode — режим common.face_preprocessing (BBOX / ALIGNED), которым он сделан:
+    # ai-service берёт кроп, только если режим совпадает с режимом его модели,
+    # иначе сам вырезает лицо из кадра по bbox и landmarks.
     crop_s3_key: str | None = None
+    crop_mode: str | None = None
 
 
 class AnalyzeMessage(Message):
