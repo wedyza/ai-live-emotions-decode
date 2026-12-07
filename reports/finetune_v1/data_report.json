@@ -1,0 +1,208 @@
+{
+  "dataset_version": "finetune_v1",
+  "manifest_sha256": "ac46c07d87b45e402e3a433eb623d4e270c2728ef470fea597ef862be3e75534",
+  "crop_mode": "yunet5_similarity_v1",
+  "crops_ok_by_source_split_label": {
+    "devemo/calib": {
+      "anger": 6,
+      "disgust": 8,
+      "happiness": 24,
+      "neutral": 128,
+      "surprise": 24
+    },
+    "devemo/test": {
+      "anger": 14,
+      "disgust": 8,
+      "happiness": 56,
+      "neutral": 184,
+      "surprise": 24
+    },
+    "devemo/train": {
+      "anger": 8,
+      "disgust": 38,
+      "happiness": 151,
+      "neutral": 700,
+      "surprise": 120
+    },
+    "devemo/val": {
+      "anger": 7,
+      "disgust": 16,
+      "happiness": 40,
+      "neutral": 184,
+      "surprise": 32
+    },
+    "fer2013/fer_private_seen": {
+      "anger": 476,
+      "disgust": 54,
+      "fear": 507,
+      "happiness": 862,
+      "neutral": 612,
+      "sadness": 574,
+      "surprise": 385
+    },
+    "fer2013/train": {
+      "anger": 3742,
+      "disgust": 349,
+      "fear": 3747,
+      "happiness": 6975,
+      "neutral": 4765,
+      "sadness": 4544,
+      "surprise": 2449
+    },
+    "fer2013/val": {
+      "anger": 461,
+      "disgust": 54,
+      "fear": 480,
+      "happiness": 885,
+      "neutral": 596,
+      "sadness": 633,
+      "surprise": 398
+    },
+    "ravdess/test": {
+      "anger": 64,
+      "disgust": 64,
+      "fear": 64,
+      "happiness": 64,
+      "sadness": 64,
+      "surprise": 64
+    },
+    "ravdess/train": {
+      "anger": 64,
+      "disgust": 64,
+      "fear": 64,
+      "happiness": 64,
+      "sadness": 64,
+      "surprise": 64
+    },
+    "ravdess/val": {
+      "anger": 64,
+      "disgust": 64,
+      "fear": 64,
+      "happiness": 64,
+      "sadness": 64,
+      "surprise": 64
+    }
+  },
+  "clips_ok_by_source_split_label": {
+    "devemo/calib": {
+      "anger": 1,
+      "disgust": 1,
+      "happiness": 3,
+      "neutral": 16,
+      "surprise": 3
+    },
+    "devemo/test": {
+      "anger": 2,
+      "disgust": 1,
+      "happiness": 7,
+      "neutral": 23,
+      "surprise": 3
+    },
+    "devemo/train": {
+      "anger": 1,
+      "disgust": 5,
+      "happiness": 19,
+      "neutral": 88,
+      "surprise": 15
+    },
+    "devemo/val": {
+      "anger": 1,
+      "disgust": 2,
+      "happiness": 5,
+      "neutral": 23,
+      "surprise": 4
+    },
+    "fer2013/fer_private_seen": {
+      "anger": 476,
+      "disgust": 54,
+      "fear": 507,
+      "happiness": 862,
+      "neutral": 612,
+      "sadness": 574,
+      "surprise": 385
+    },
+    "fer2013/train": {
+      "anger": 3741,
+      "disgust": 349,
+      "fear": 3747,
+      "happiness": 6975,
+      "neutral": 4764,
+      "sadness": 4544,
+      "surprise": 2449
+    },
+    "fer2013/val": {
+      "anger": 461,
+      "disgust": 54,
+      "fear": 480,
+      "happiness": 885,
+      "neutral": 596,
+      "sadness": 633,
+      "surprise": 398
+    },
+    "ravdess/test": {
+      "anger": 8,
+      "disgust": 8,
+      "fear": 8,
+      "happiness": 8,
+      "sadness": 8,
+      "surprise": 8
+    },
+    "ravdess/train": {
+      "anger": 8,
+      "disgust": 8,
+      "fear": 8,
+      "happiness": 8,
+      "sadness": 8,
+      "surprise": 8
+    },
+    "ravdess/val": {
+      "anger": 8,
+      "disgust": 8,
+      "fear": 8,
+      "happiness": 8,
+      "sadness": 8,
+      "surprise": 8
+    }
+  },
+  "subjects_by_source_split": {
+    "devemo/calib": 5,
+    "devemo/test": 8,
+    "devemo/train": 31,
+    "devemo/val": 7,
+    "fer2013/fer_private_seen": 3470,
+    "fer2013/train": 26569,
+    "fer2013/val": 3507,
+    "ravdess/test": 1,
+    "ravdess/train": 1,
+    "ravdess/val": 1
+  },
+  "status_counts": {
+    "annotation_missing": 1,
+    "label_not_in_classes": 103,
+    "ok": 36472,
+    "no_face": 441,
+    "annotation_duplicate_filename": 2,
+    "dup_conflicting_label": 160,
+    "dup_of_val": 40,
+    "dup_within_split": 1061,
+    "dup_of_eval_split": 649
+  },
+  "excluded_labels": {
+    "devemo:Confusion": 79,
+    "ravdess:calm": 24
+  },
+  "leakage_check": {
+    "subjects_checked": 33600,
+    "crops_checked": 36472
+  },
+  "det_score_quantiles": [
+    0.861,
+    0.929,
+    0.949
+  ],
+  "face_px_quantiles": [
+    151.0,
+    207.0,
+    245.0
+  ]
+}
