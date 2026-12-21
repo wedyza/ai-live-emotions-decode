@@ -1,0 +1,152 @@
+{
+  "dataset": "RAVDESS Video_Speech",
+  "doi": "10.5281/zenodo.1188976",
+  "license": "CC BY-NC-SA 4.0",
+  "extracted": "только modality=02 (video-only)",
+  "zips": {
+    "Video_Speech_Actor_01.zip": {
+      "md5": "3c8ececaf392b4a9b11b32271f4f6d01",
+      "sha256": "72352ae8afd4d36dd1efc22327167c79afb4a8c7d5dc30072b2500afe1f5729b",
+      "size": 552968353,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_02.zip": {
+      "md5": "a6f40d413b2e6ef25b3a595099e59abb",
+      "sha256": "149b862a0081af6bc800ed17cdf1cd7d2a93e2b51a0712000325c5f6407568a7",
+      "size": 570673024,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_03.zip": {
+      "md5": "68fa240ddd8a3cc410c64efe5fb2b0e4",
+      "sha256": "4f71c4ae5e0cd652f3dcf7f3df7b2565624f6eccffb36a51b652d879e4abc15e",
+      "size": 567824665,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_04.zip": {
+      "md5": "013eed832af1f7e97082aae398a00dbe",
+      "sha256": "8c8cb60406e6c48281d08ee8ce9f2607422860c1f42b664844db75c28fb924d5",
+      "size": 546560009,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_05.zip": {
+      "md5": "b00e17d61374ef6ba86fef35d50a20fb",
+      "sha256": "7d1bda3841b4cc05bb2dad7d430bfe3d5d27c45ede3e14d045a51229f4800eae",
+      "size": 562966425,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_06.zip": {
+      "md5": "3c42877921cc08cfb5c841a0f2cb94a7",
+      "sha256": "2dc6e79db84fae061449f80af5d39654d997f4641d40ca47c85d7efebb54bc2a",
+      "size": 568517859,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_07.zip": {
+      "md5": "bdd29bfe082f80361ec6b589845c283d",
+      "sha256": "b2103e2444638473f12e82d9e01dc8643cdeb18f9dfbc747827dcbab563e0e08",
+      "size": 565652404,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_08.zip": {
+      "md5": "bed5f43d9c18e177e34d4bc1ed9b6d77",
+      "sha256": "722000c6bde802339157a7f335b6f8b2e619c88c5fc428e1a02a60b30bab0621",
+      "size": 562573079,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_09.zip": {
+      "md5": "775da349c50bf915a1bbcb37379bd092",
+      "sha256": "03499a4ca77a31f112ceb311b0bf4102161f3fa04ea3acbec860235e4d4a90f5",
+      "size": 523489249,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_10.zip": {
+      "md5": "70199d1c6902f76e17df308d5c41fa01",
+      "sha256": "031dfb79ad3edbecf83f79c5aa604cf3ca2c55603291ad3ee1ac9a87408fd6ea",
+      "size": 565580163,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_11.zip": {
+      "md5": "824504aa41a8fd575e5459d5701dd378",
+      "sha256": "430295a66e947a0778d4f9f2c8b47619f8807f9926bf194f06e874506e56cb25",
+      "size": 518634370,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_12.zip": {
+      "md5": "2a1f0ddc0ca207beedee6ce2ea863ad7",
+      "sha256": "098ae75446ac9f84851e0b2a6f0bc008917a7d99f4bb79c20b239368c6a35eda",
+      "size": 557928718,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_13.zip": {
+      "md5": "c5f2fd4fd77941636947620368c612b5",
+      "sha256": "c19561779b1defd732499d47916def659a59fa119ef48a62a8d7a1bfec20924b",
+      "size": 501877549,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_14.zip": {
+      "md5": "466d31f4cce92a14b1f4ee884bbdf7d7",
+      "sha256": "92139adc3bb60213b3a998f999244b16b44950aaab02778e726167d3bf91066f",
+      "size": 552484059,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_15.zip": {
+      "md5": "4b3b9bc8473e86f884630f2506684887",
+      "sha256": "0ba147f1d9912452894cd816947ae27cca6742df0be5faa2f93effa3cf504574",
+      "size": 525205576,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_16.zip": {
+      "md5": "a63c54570ebbe6bd616d0dced5630f7e",
+      "sha256": "81eb9b2d2152d246cc8c26e3b76cfcd6ba9d6767dfec91f49497502de0c0e9ae",
+      "size": 562416513,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_17.zip": {
+      "md5": "8b7ae3e5a85d2874ac8e1195e722e047",
+      "sha256": "14a2ff4a3ba73b840f9624bce89a8e7296cd5b13feb27f2d266f77a8380a513b",
+      "size": 551688845,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_18.zip": {
+      "md5": "fef2131ac361da182c0cb85f3d8e8a6c",
+      "sha256": "ab51f97fd0b279c3292d7224ebc577c270421feb69f58893274855bd6728aeac",
+      "size": 565655520,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_19.zip": {
+      "md5": "abb97d97d8c4e88c866cee1cea9d06d6",
+      "sha256": "ee9e1c4ba4f25e8a8997dee610aa659a7cfb4b0c673a617d6073323d6a928b3d",
+      "size": 581121687,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_20.zip": {
+      "md5": "5ddfb22770093bafebdefe8faa449f48",
+      "sha256": "54573480667cf41fc10296a4f9d9a4bd4eefd872e31f78ea1ce88a615e039292",
+      "size": 561349264,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_21.zip": {
+      "md5": "d810cf2ff6863ef91306fc7a16d74fbb",
+      "sha256": "3f4499c282d704e0e6ba055557126f27512941e5ee7b6375419db19838527274",
+      "size": 590292896,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_22.zip": {
+      "md5": "fee55f72c9871401f23d4b167de3217d",
+      "sha256": "4ec3bee8ae2875b0f5170c8e902c8651de708c491c7365993acaa7e41429c47e",
+      "size": 560907466,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_23.zip": {
+      "md5": "b31e8c8904e66102e7a951694db752d6",
+      "sha256": "55e68278ff74fb82d52a6c88d768fd34fb9962b43f7e9f502d3b7ad23c8a52a7",
+      "size": 545177865,
+      "video_only_files": 60
+    },
+    "Video_Speech_Actor_24.zip": {
+      "md5": "eef90e806c9179bc5b4b098d03647ae3",
+      "sha256": "dd582021cda20dce2225363c8ead648deb7c2891d59173e0ee3c8e32ec9b9438",
+      "size": 595799165,
+      "video_only_files": 60
+    }
+  }
+}

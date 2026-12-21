@@ -130,5 +130,5 @@ uv run --no-sync python tools/verify_pipeline.py --model reliable  # реаль�
 - `contract-change` — изменение `messages.py`, S3-ключей или режимов препроцессинга.
 - `verify-pipeline` — полный прогон проверок перед PR.
 
-Подробности: `docs/models.md`, `docs/reliability.md`, `docs/landmarks.md`, `RELIABILITY_REPORT_RU.md`,
+Подробности: `docs/models.md`, `docs/datasets.md`, `docs/reliability.md`, `docs/landmarks.md`, `RELIABILITY_REPORT_RU.md`,
 `CONSENSUS_REPORT_RU.md`, `VALIDATION.md`.
