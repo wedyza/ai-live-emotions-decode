@@ -1,0 +1,2058 @@
+{
+  "chosen": "A_no_ck:lambda=0,step=1600",
+  "chosen_share_variant": "A_no_ck",
+  "variant": "A (new head)",
+  "selection_reliable_head": {
+    "devemo": 0.2618,
+    "ravdess": 0.5465,
+    "fer2013": 0.5906,
+    "S": 0.4042
+  },
+  "selection_chosen": {
+    "devemo": 0.337,
+    "ravdess": 0.6649,
+    "fer2013": 0.5808,
+    "S": 0.501
+  },
+  "history": [
+    {
+      "variant": "A_no_ck",
+      "lambda": 0,
+      "step": 200,
+      "devemo": 0.3261,
+      "ravdess": 0.5872,
+      "fer2013": 0.57,
+      "S": 0.4567,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 0,
+      "step": 400,
+      "devemo": 0.3148,
+      "ravdess": 0.625,
+      "fer2013": 0.572,
+      "S": 0.4699,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 0,
+      "step": 800,
+      "devemo": 0.3235,
+      "ravdess": 0.6536,
+      "fer2013": 0.572,
+      "S": 0.4885,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 0,
+      "step": 1600,
+      "devemo": 0.337,
+      "ravdess": 0.6649,
+      "fer2013": 0.5808,
+      "S": 0.501,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 0.25,
+      "step": 200,
+      "devemo": 0.3144,
+      "ravdess": 0.5973,
+      "fer2013": 0.5855,
+      "S": 0.4559,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 0.25,
+      "step": 400,
+      "devemo": 0.3085,
+      "ravdess": 0.6173,
+      "fer2013": 0.5887,
+      "S": 0.4629,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 0.25,
+      "step": 800,
+      "devemo": 0.3097,
+      "ravdess": 0.6392,
+      "fer2013": 0.5902,
+      "S": 0.4744,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 0.25,
+      "step": 1600,
+      "devemo": 0.2957,
+      "ravdess": 0.654,
+      "fer2013": 0.5951,
+      "S": 0.4748,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 1,
+      "step": 200,
+      "devemo": 0.2945,
+      "ravdess": 0.5963,
+      "fer2013": 0.596,
+      "S": 0.4454,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 1,
+      "step": 400,
+      "devemo": 0.29,
+      "ravdess": 0.6027,
+      "fer2013": 0.5993,
+      "S": 0.4464,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 1,
+      "step": 800,
+      "devemo": 0.2882,
+      "ravdess": 0.6132,
+      "fer2013": 0.601,
+      "S": 0.4507,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 1,
+      "step": 1600,
+      "devemo": 0.2904,
+      "ravdess": 0.6216,
+      "fer2013": 0.6018,
+      "S": 0.456,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 4,
+      "step": 200,
+      "devemo": 0.2735,
+      "ravdess": 0.5686,
+      "fer2013": 0.5927,
+      "S": 0.4211,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 4,
+      "step": 400,
+      "devemo": 0.2702,
+      "ravdess": 0.5747,
+      "fer2013": 0.5899,
+      "S": 0.4224,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 4,
+      "step": 800,
+      "devemo": 0.2816,
+      "ravdess": 0.5812,
+      "fer2013": 0.594,
+      "S": 0.4314,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "A_no_ck",
+      "lambda": 4,
+      "step": 1600,
+      "devemo": 0.2825,
+      "ravdess": 0.5899,
+      "fer2013": 0.5906,
+      "S": 0.4362,
+      "fer_constraint_ok": true
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 0,
+      "step": 200,
+      "devemo": 0.333,
+      "ravdess": 0.6222,
+      "fer2013": 0.3859,
+      "S": 0.4776,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 0,
+      "step": 400,
+      "devemo": 0.3225,
+      "ravdess": 0.6573,
+      "fer2013": 0.3424,
+      "S": 0.4899,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 0,
+      "step": 800,
+      "devemo": 0.3487,
+      "ravdess": 0.6458,
+      "fer2013": 0.3039,
+      "S": 0.4973,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 0,
+      "step": 1600,
+      "devemo": 0.3698,
+      "ravdess": 0.6026,
+      "fer2013": 0.2836,
+      "S": 0.4862,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 0.25,
+      "step": 200,
+      "devemo": 0.3363,
+      "ravdess": 0.6235,
+      "fer2013": 0.4526,
+      "S": 0.4799,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 0.25,
+      "step": 400,
+      "devemo": 0.3164,
+      "ravdess": 0.6507,
+      "fer2013": 0.4277,
+      "S": 0.4835,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 0.25,
+      "step": 800,
+      "devemo": 0.3309,
+      "ravdess": 0.6467,
+      "fer2013": 0.4125,
+      "S": 0.4888,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 0.25,
+      "step": 1600,
+      "devemo": 0.3391,
+      "ravdess": 0.6164,
+      "fer2013": 0.3951,
+      "S": 0.4778,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 1,
+      "step": 200,
+      "devemo": 0.3091,
+      "ravdess": 0.6088,
+      "fer2013": 0.522,
+      "S": 0.4589,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 1,
+      "step": 400,
+      "devemo": 0.2864,
+      "ravdess": 0.6235,
+      "fer2013": 0.5014,
+      "S": 0.455,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 1,
+      "step": 800,
+      "devemo": 0.3107,
+      "ravdess": 0.6223,
+      "fer2013": 0.4943,
+      "S": 0.4665,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 1,
+      "step": 1600,
+      "devemo": 0.2864,
+      "ravdess": 0.6284,
+      "fer2013": 0.4759,
+      "S": 0.4574,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 4,
+      "step": 200,
+      "devemo": 0.2762,
+      "ravdess": 0.5816,
+      "fer2013": 0.5635,
+      "S": 0.4289,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 4,
+      "step": 400,
+      "devemo": 0.2793,
+      "ravdess": 0.5887,
+      "fer2013": 0.5591,
+      "S": 0.434,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 4,
+      "step": 800,
+      "devemo": 0.2763,
+      "ravdess": 0.5941,
+      "fer2013": 0.5573,
+      "S": 0.4352,
+      "fer_constraint_ok": false
+    },
+    {
+      "variant": "B_no_48px",
+      "lambda": 4,
+      "step": 1600,
+      "devemo": 0.2721,
+      "ravdess": 0.5983,
+      "fer2013": 0.5482,
+      "S": 0.4352,
+      "fer_constraint_ok": false
+    }
+  ],
+  "A_no_ck": {
+    "train_crops": 32996,
+    "train_examples_with_flips": 65992
+  },
+  "B_no_48px": {
+    "train_crops": 6425,
+    "train_examples_with_flips": 12850
+  },
+  "calibration": {
+    "temperature": 0.8786034166284941,
+    "nll_before": 0.8058604110719884,
+    "nll_after": 0.7958604368317621,
+    "calib_n": 190,
+    "threshold_table": [
+      {
+        "threshold": 0.35,
+        "accepted": 182,
+        "correct": 142,
+        "precision": 0.7802,
+        "wilson_lower": 0.7146,
+        "coverage": 0.9579
+      },
+      {
+        "threshold": 0.4,
+        "accepted": 182,
+        "correct": 142,
+        "precision": 0.7802,
+        "wilson_lower": 0.7146,
+        "coverage": 0.9579
+      },
+      {
+        "threshold": 0.45,
+        "accepted": 181,
+        "correct": 142,
+        "precision": 0.7845,
+        "wilson_lower": 0.7191,
+        "coverage": 0.9526
+      },
+      {
+        "threshold": 0.5,
+        "accepted": 179,
+        "correct": 142,
+        "precision": 0.7933,
+        "wilson_lower": 0.7281,
+        "coverage": 0.9421
+      },
+      {
+        "threshold": 0.55,
+        "accepted": 173,
+        "correct": 140,
+        "precision": 0.8092,
+        "wilson_lower": 0.7442,
+        "coverage": 0.9105
+      },
+      {
+        "threshold": 0.6,
+        "accepted": 167,
+        "correct": 136,
+        "precision": 0.8144,
+        "wilson_lower": 0.7486,
+        "coverage": 0.8789
+      },
+      {
+        "threshold": 0.65,
+        "accepted": 152,
+        "correct": 130,
+        "precision": 0.8553,
+        "wilson_lower": 0.7906,
+        "coverage": 0.8
+      },
+      {
+        "threshold": 0.7,
+        "accepted": 141,
+        "correct": 123,
+        "precision": 0.8723,
+        "wilson_lower": 0.8072,
+        "coverage": 0.7421
+      },
+      {
+        "threshold": 0.75,
+        "accepted": 120,
+        "correct": 106,
+        "precision": 0.8833,
+        "wilson_lower": 0.8137,
+        "coverage": 0.6316
+      },
+      {
+        "threshold": 0.8,
+        "accepted": 91,
+        "correct": 82,
+        "precision": 0.9011,
+        "wilson_lower": 0.8226,
+        "coverage": 0.4789
+      },
+      {
+        "threshold": 0.85,
+        "accepted": 61,
+        "correct": 55,
+        "precision": 0.9016,
+        "wilson_lower": 0.8016,
+        "coverage": 0.3211
+      },
+      {
+        "threshold": 0.9,
+        "accepted": 39,
+        "correct": 33,
+        "precision": 0.8462,
+        "wilson_lower": 0.7027,
+        "coverage": 0.2053
+      },
+      {
+        "threshold": 0.95,
+        "accepted": 17,
+        "correct": 17,
+        "precision": 1.0,
+        "wilson_lower": 0.8157,
+        "coverage": 0.0895
+      },
+      {
+        "threshold": 0.98,
+        "accepted": 9,
+        "correct": 9,
+        "precision": 1.0,
+        "wilson_lower": 0.7008,
+        "coverage": 0.0474
+      }
+    ],
+    "min_score": 0.8,
+    "evidence": {
+      "threshold": 0.8,
+      "accepted": 91,
+      "correct": 82,
+      "precision": 0.9011,
+      "wilson_lower": 0.8226,
+      "coverage": 0.4789
+    },
+    "supported_classes": [
+      "anger",
+      "disgust",
+      "fear",
+      "happiness",
+      "neutral",
+      "sadness",
+      "surprise"
+    ]
+  },
+  "export_check": {
+    "checked": 20,
+    "max_abs_prob_diff": 1.2350390787840837e-07,
+    "decisions_match": 20
+  },
+  "val_report": {
+    "devemo": {
+      "reliable": {
+        "raw": {
+          "n": 279,
+          "classes_scored": [
+            "anger",
+            "disgust",
+            "happiness",
+            "neutral",
+            "surprise"
+          ],
+          "negative_recall_mean": 0.0,
+          "accuracy": 0.4194,
+          "macro_f1": 0.2618,
+          "balanced_accuracy": 0.2133,
+          "per_class": {
+            "anger": {
+              "n": 7,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "disgust": {
+              "n": 16,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "happiness": {
+              "n": 40,
+              "precision": 1.0,
+              "recall": 0.55,
+              "f1": 0.7097
+            },
+            "neutral": {
+              "n": 184,
+              "precision": 0.7143,
+              "recall": 0.5163,
+              "f1": 0.5994
+            },
+            "surprise": {
+              "n": 32,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_rows_true_cols_pred": [
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              7,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              22,
+              13,
+              5,
+              0
+            ],
+            [
+              11,
+              0,
+              0,
+              0,
+              0,
+              95,
+              75,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              0,
+              13,
+              15,
+              0
+            ]
+          ]
+        },
+        "selective": {
+          "coverage": 0.0502,
+          "accepted": 14,
+          "correct": 13,
+          "precision_among_answers": 0.9286,
+          "wilson_lower": 0.6853,
+          "per_predicted_class": {
+            "happiness": {
+              "accepted": 13,
+              "correct": 13
+            },
+            "sadness": {
+              "accepted": 1,
+              "correct": 0
+            }
+          }
+        },
+        "clip_raw": {
+          "n": 35,
+          "classes_scored": [
+            "anger",
+            "disgust",
+            "happiness",
+            "neutral",
+            "surprise"
+          ],
+          "negative_recall_mean": 0.0,
+          "accuracy": 0.4571,
+          "macro_f1": 0.3009,
+          "balanced_accuracy": 0.2643,
+          "per_class": {
+            "anger": {
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "disgust": {
+              "n": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "happiness": {
+              "n": 5,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8889
+            },
+            "neutral": {
+              "n": 23,
+              "precision": 0.75,
+              "recall": 0.5217,
+              "f1": 0.6154
+            },
+            "surprise": {
+              "n": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_rows_true_cols_pred": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              12,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      "candidate": {
+        "raw": {
+          "n": 279,
+          "classes_scored": [
+            "anger",
+            "disgust",
+            "happiness",
+            "neutral",
+            "surprise"
+          ],
+          "negative_recall_mean": 0.0,
+          "accuracy": 0.6882,
+          "macro_f1": 0.337,
+          "balanced_accuracy": 0.3259,
+          "per_class": {
+            "anger": {
+              "n": 7,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "disgust": {
+              "n": 16,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "happiness": {
+              "n": 40,
+              "precision": 0.7429,
+              "recall": 0.65,
+              "f1": 0.6933
+            },
+            "neutral": {
+              "n": 184,
+              "precision": 0.7874,
+              "recall": 0.8859,
+              "f1": 0.8338
+            },
+            "surprise": {
+              "n": 32,
+              "precision": 0.5,
+              "recall": 0.0938,
+              "f1": 0.1579
+            }
+          },
+          "confusion_rows_true_cols_pred": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              9,
+              0,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              26,
+              12,
+              0,
+              1
+            ],
+            [
+              16,
+              0,
+              0,
+              0,
+              0,
+              163,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              27,
+              2,
+              3
+            ]
+          ]
+        },
+        "selective": {
+          "coverage": 0.3548,
+          "accepted": 99,
+          "correct": 97,
+          "precision_among_answers": 0.9798,
+          "wilson_lower": 0.9293,
+          "per_predicted_class": {
+            "happiness": {
+              "accepted": 18,
+              "correct": 18
+            },
+            "neutral": {
+              "accepted": 81,
+              "correct": 79
+            }
+          }
+        },
+        "clip_raw": {
+          "n": 35,
+          "classes_scored": [
+            "anger",
+            "disgust",
+            "happiness",
+            "neutral",
+            "surprise"
+          ],
+          "negative_recall_mean": 0.0,
+          "accuracy": 0.7429,
+          "macro_f1": 0.3325,
+          "balanced_accuracy": 0.3513,
+          "per_class": {
+            "anger": {
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "disgust": {
+              "n": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "happiness": {
+              "n": 5,
+              "precision": 0.8,
+              "recall": 0.8,
+              "f1": 0.8
+            },
+            "neutral": {
+              "n": 23,
+              "precision": 0.7857,
+              "recall": 0.9565,
+              "f1": 0.8627
+            },
+            "surprise": {
+              "n": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_rows_true_cols_pred": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              22,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "ravdess": {
+      "reliable": {
+        "raw": {
+          "n": 1664,
+          "classes_scored": [
+            "anger",
+            "disgust",
+            "fear",
+            "happiness",
+            "neutral",
+            "sadness",
+            "surprise"
+          ],
+          "negative_recall_mean": 0.4776,
+          "accuracy": 0.5583,
+          "macro_f1": 0.5465,
+          "balanced_accuracy": 0.572,
+          "per_class": {
+            "anger": {
+              "n": 256,
+              "precision": 0.8618,
+              "recall": 0.4141,
+              "f1": 0.5594
+            },
+            "disgust": {
+              "n": 256,
+              "precision": 0.6369,
+              "recall": 0.8086,
+              "f1": 0.7126
+            },
+            "fear": {
+              "n": 256,
+              "precision": 0.5904,
+              "recall": 0.1914,
+              "f1": 0.2891
+            },
+            "happiness": {
+              "n": 256,
+              "precision": 0.7051,
+              "recall": 0.8125,
+              "f1": 0.755
+            },
+            "neutral": {
+              "n": 128,
+              "precision": 0.4683,
+              "recall": 0.75,
+              "f1": 0.5766
+            },
+            "sadness": {
+              "n": 256,
+              "precision": 0.5404,
+              "recall": 0.4961,
+              "f1": 0.5173
+            },
+            "surprise": {
+              "n": 256,
+              "precision": 0.3417,
+              "recall": 0.5312,
+              "f1": 0.4159
+            }
+          },
+          "confusion_rows_true_cols_pred": [
+            [
+              106,
+              0,
+              14,
+              13,
+              4,
+              43,
+              14,
+              62
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              207,
+              2,
+              3,
+              4,
+              37,
+              0
+            ],
+            [
+              4,
+              0,
+              37,
+              49,
+              1,
+              1,
+              52,
+              112
+            ],
+            [
+              0,
+              0,
+              13,
+              1,
+              208,
+              3,
+              0,
+              31
+            ],
+            [
+              1,
+              0,
+              2,
+              0,
+              1,
+              96,
+              2,
+              26
+            ],
+            [
+              1,
+              0,
+              20,
+              1,
+              26,
+              50,
+              127,
+              31
+            ],
+            [
+              8,
+              0,
+              32,
+              17,
+              52,
+              8,
+              3,
+              136
+            ]
+          ]
+        },
+        "selective": {
+          "coverage": 0.3269,
+          "accepted": 544,
+          "correct": 462,
+          "precision_among_answers": 0.8493,
+          "wilson_lower": 0.8168,
+          "per_predicted_class": {
+            "anger": {
+              "accepted": 40,
+              "correct": 40
+            },
+            "disgust": {
+              "accepted": 128,
+              "correct": 123
+            },
+            "happiness": {
+              "accepted": 190,
+              "correct": 146
+            },
+            "neutral": {
+              "accepted": 20,
+              "correct": 19
+            },
+            "sadness": {
+              "accepted": 52,
+              "correct": 38
+            },
+            "surprise": {
+              "accepted": 114,
+              "correct": 96
+            }
+          }
+        },
+        "clip_raw": {
+          "n": 208,
+          "classes_scored": [
+            "anger",
+            "disgust",
+            "fear",
+            "happiness",
+            "neutral",
+            "sadness",
+            "surprise"
+          ],
+          "negative_recall_mean": 0.5859,
+          "accuracy": 0.6635,
+          "macro_f1": 0.6527,
+          "balanced_accuracy": 0.6875,
+          "per_class": {
+            "anger": {
+              "n": 32,
+              "precision": 0.875,
+              "recall": 0.6562,
+              "f1": 0.75
+            },
+            "disgust": {
+              "n": 32,
+              "precision": 0.8235,
+              "recall": 0.875,
+              "f1": 0.8485
+            },
+            "fear": {
+              "n": 32,
+              "precision": 0.7,
+              "recall": 0.2188,
+              "f1": 0.3333
+            },
+            "happiness": {
+              "n": 32,
+              "precision": 0.75,
+              "recall": 0.9375,
+              "f1": 0.8333
+            },
+            "neutral": {
+              "n": 16,
+              "precision": 0.5714,
+              "recall": 1.0,
+              "f1": 0.7273
+            },
+            "sadness": {
+              "n": 32,
+              "precision": 0.6552,
+              "recall": 0.5938,
+              "f1": 0.623
+            },
+            "surprise": {
+              "n": 32,
+              "precision": 0.3953,
+              "recall": 0.5312,
+              "f1": 0.4533
+            }
+          },
+          "confusion_rows_true_cols_pred": [
+            [
+              21,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              6
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              28,
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              7,
+              0,
+              0,
+              6,
+              16
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              30,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              2,
+              7,
+              19,
+              2
+            ],
+            [
+              3,
+              0,
+              2,
+              2,
+              8,
+              0,
+              0,
+              17
+            ]
+          ]
+        }
+      },
+      "candidate": {
+        "raw": {
+          "n": 1664,
+          "classes_scored": [
+            "anger",
+            "disgust",
+            "fear",
+            "happiness",
+            "neutral",
+            "sadness",
+            "surprise"
+          ],
+          "negative_recall_mean": 0.6162,
+          "accuracy": 0.6713,
+          "macro_f1": 0.6649,
+          "balanced_accuracy": 0.6875,
+          "per_class": {
+            "anger": {
+              "n": 256,
+              "precision": 0.8542,
+              "recall": 0.6406,
+              "f1": 0.7321
+            },
+            "disgust": {
+              "n": 256,
+              "precision": 0.8167,
+              "recall": 0.7656,
+              "f1": 0.7903
+            },
+            "fear": {
+              "n": 256,
+              "precision": 0.6967,
+              "recall": 0.5742,
+              "f1": 0.6296
+            },
+            "happiness": {
+              "n": 256,
+              "precision": 0.7122,
+              "recall": 0.9375,
+              "f1": 0.8094
+            },
+            "neutral": {
+              "n": 128,
+              "precision": 0.4656,
+              "recall": 0.8984,
+              "f1": 0.6133
+            },
+            "sadness": {
+              "n": 256,
+              "precision": 0.6851,
+              "recall": 0.4844,
+              "f1": 0.5675
+            },
+            "surprise": {
+              "n": 256,
+              "precision": 0.5117,
+              "recall": 0.5117,
+              "f1": 0.5117
+            }
+          },
+          "confusion_rows_true_cols_pred": [
+            [
+              164,
+              0,
+              4,
+              9,
+              5,
+              44,
+              2,
+              28
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              196,
+              13,
+              3,
+              5,
+              26,
+              12
+            ],
+            [
+              1,
+              0,
+              13,
+              147,
+              1,
+              2,
+              20,
+              72
+            ],
+            [
+              1,
+              0,
+              4,
+              0,
+              240,
+              3,
+              1,
+              7
+            ],
+            [
+              11,
+              0,
+              0,
+              0,
+              1,
+              115,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              11,
+              20,
+              31,
+              65,
+              124,
+              5
+            ],
+            [
+              14,
+              0,
+              12,
+              22,
+              56,
+              13,
+              8,
+              131
+            ]
+          ]
+        },
+        "selective": {
+          "coverage": 0.3438,
+          "accepted": 572,
+          "correct": 477,
+          "precision_among_answers": 0.8339,
+          "wilson_lower": 0.8012,
+          "per_predicted_class": {
+            "anger": {
+              "accepted": 60,
+              "correct": 58
+            },
+            "disgust": {
+              "accepted": 84,
+              "correct": 81
+            },
+            "fear": {
+              "accepted": 19,
+              "correct": 19
+            },
+            "happiness": {
+              "accepted": 241,
+              "correct": 190
+            },
+            "neutral": {
+              "accepted": 53,
+              "correct": 35
+            },
+            "sadness": {
+              "accepted": 39,
+              "correct": 37
+            },
+            "surprise": {
+              "accepted": 76,
+              "correct": 57
+            }
+          }
+        },
+        "clip_raw": {
+          "n": 208,
+          "classes_scored": [
+            "anger",
+            "disgust",
+            "fear",
+            "happiness",
+            "neutral",
+            "sadness",
+            "surprise"
+          ],
+          "negative_recall_mean": 0.7266,
+          "accuracy": 0.774,
+          "macro_f1": 0.7701,
+          "balanced_accuracy": 0.7902,
+          "per_class": {
+            "anger": {
+              "n": 32,
+              "precision": 0.9655,
+              "recall": 0.875,
+              "f1": 0.918
+            },
+            "disgust": {
+              "n": 32,
+              "precision": 0.9286,
+              "recall": 0.8125,
+              "f1": 0.8667
+            },
+            "fear": {
+              "n": 32,
+              "precision": 0.7407,
+              "recall": 0.625,
+              "f1": 0.678
+            },
+            "happiness": {
+              "n": 32,
+              "precision": 0.7619,
+              "recall": 1.0,
+              "f1": 0.8649
+            },
+            "neutral": {
+              "n": 16,
+              "precision": 0.5926,
+              "recall": 1.0,
+              "f1": 0.7442
+            },
+            "sadness": {
+              "n": 32,
+              "precision": 0.8636,
+              "recall": 0.5938,
+              "f1": 0.7037
+            },
+            "surprise": {
+              "n": 32,
+              "precision": 0.6061,
+              "recall": 0.625,
+              "f1": 0.6154
+            }
+          },
+          "confusion_rows_true_cols_pred": [
+            [
+              28,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26,
+              2,
+              0,
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              2,
+              20,
+              0,
+              0,
+              1,
+              9
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              32,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              3,
+              2,
+              8,
+              19,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              2,
+              8,
+              1,
+              0,
+              20
+            ]
+          ]
+        }
+      }
+    },
+    "fer2013": {
+      "reliable": {
+        "raw": {
+          "n": 3507,
+          "classes_scored": [
+            "anger",
+            "disgust",
+            "fear",
+            "happiness",
+            "neutral",
+            "sadness",
+            "surprise"
+          ],
+          "negative_recall_mean": 0.5402,
+          "accuracy": 0.639,
+          "macro_f1": 0.5906,
+          "balanced_accuracy": 0.6378,
+          "per_class": {
+            "anger": {
+              "n": 461,
+              "precision": 0.564,
+              "recall": 0.564,
+              "f1": 0.564
+            },
+            "disgust": {
+              "n": 54,
+              "precision": 0.3053,
+              "recall": 0.7407,
+              "f1": 0.4324
+            },
+            "fear": {
+              "n": 480,
+              "precision": 0.4396,
+              "recall": 0.3333,
+              "f1": 0.3791
+            },
+            "happiness": {
+              "n": 885,
+              "precision": 0.9041,
+              "recall": 0.8418,
+              "f1": 0.8719
+            },
+            "neutral": {
+              "n": 596,
+              "precision": 0.5908,
+              "recall": 0.6225,
+              "f1": 0.6062
+            },
+            "sadness": {
+              "n": 633,
+              "precision": 0.5554,
+              "recall": 0.5229,
+              "f1": 0.5386
+            },
+            "surprise": {
+              "n": 398,
+              "precision": 0.6653,
+              "recall": 0.8392,
+              "f1": 0.7422
+            }
+          },
+          "confusion_rows_true_cols_pred": [
+            [
+              260,
+              0,
+              46,
+              52,
+              13,
+              39,
+              33,
+              18
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              40,
+              0,
+              0,
+              0,
+              3,
+              1
+            ],
+            [
+              57,
+              0,
+              12,
+              160,
+              10,
+              52,
+              130,
+              59
+            ],
+            [
+              15,
+              1,
+              4,
+              13,
+              745,
+              50,
+              6,
+              51
+            ],
+            [
+              40,
+              0,
+              8,
+              32,
+              36,
+              371,
+              89,
+              20
+            ],
+            [
+              68,
+              0,
+              20,
+              71,
+              11,
+              113,
+              331,
+              19
+            ],
+            [
+              11,
+              0,
+              1,
+              36,
+              9,
+              3,
+              4,
+              334
+            ]
+          ]
+        },
+        "selective": {
+          "coverage": 0.3154,
+          "accepted": 1106,
+          "correct": 997,
+          "precision_among_answers": 0.9014,
+          "wilson_lower": 0.8825,
+          "per_predicted_class": {
+            "anger": {
+              "accepted": 99,
+              "correct": 82
+            },
+            "disgust": {
+              "accepted": 32,
+              "correct": 17
+            },
+            "fear": {
+              "accepted": 26,
+              "correct": 20
+            },
+            "happiness": {
+              "accepted": 593,
+              "correct": 571
+            },
+            "neutral": {
+              "accepted": 85,
+              "correct": 72
+            },
+            "sadness": {
+              "accepted": 74,
+              "correct": 61
+            },
+            "surprise": {
+              "accepted": 197,
+              "correct": 174
+            }
+          }
+        }
+      },
+      "candidate": {
+        "raw": {
+          "n": 3507,
+          "classes_scored": [
+            "anger",
+            "disgust",
+            "fear",
+            "happiness",
+            "neutral",
+            "sadness",
+            "surprise"
+          ],
+          "negative_recall_mean": 0.4939,
+          "accuracy": 0.6299,
+          "macro_f1": 0.5808,
+          "balanced_accuracy": 0.6018,
+          "per_class": {
+            "anger": {
+              "n": 461,
+              "precision": 0.5664,
+              "recall": 0.5553,
+              "f1": 0.5608
+            },
+            "disgust": {
+              "n": 54,
+              "precision": 0.3152,
+              "recall": 0.537,
+              "f1": 0.3973
+            },
+            "fear": {
+              "n": 480,
+              "precision": 0.4812,
+              "recall": 0.3729,
+              "f1": 0.4202
+            },
+            "happiness": {
+              "n": 885,
+              "precision": 0.8657,
+              "recall": 0.852,
+              "f1": 0.8588
+            },
+            "neutral": {
+              "n": 596,
+              "precision": 0.5239,
+              "recall": 0.5889,
+              "f1": 0.5545
+            },
+            "sadness": {
+              "n": 633,
+              "precision": 0.5339,
+              "recall": 0.5103,
+              "f1": 0.5218
+            },
+            "surprise": {
+              "n": 398,
+              "precision": 0.7124,
+              "recall": 0.7965,
+              "f1": 0.7521
+            }
+          },
+          "confusion_rows_true_cols_pred": [
+            [
+              256,
+              0,
+              29,
+              37,
+              21,
+              58,
+              44,
+              16
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              29,
+              3,
+              1,
+              1,
+              6,
+              1
+            ],
+            [
+              53,
+              0,
+              9,
+              179,
+              15,
+              67,
+              118,
+              39
+            ],
+            [
+              18,
+              0,
+              5,
+              11,
+              754,
+              48,
+              17,
+              32
+            ],
+            [
+              41,
+              0,
+              9,
+              30,
+              53,
+              351,
+              92,
+              20
+            ],
+            [
+              61,
+              0,
+              9,
+              73,
+              13,
+              134,
+              323,
+              20
+            ],
+            [
+              10,
+              0,
+              2,
+              39,
+              14,
+              11,
+              5,
+              317
+            ]
+          ]
+        },
+        "selective": {
+          "coverage": 0.3094,
+          "accepted": 1085,
+          "correct": 978,
+          "precision_among_answers": 0.9014,
+          "wilson_lower": 0.8822,
+          "per_predicted_class": {
+            "anger": {
+              "accepted": 94,
+              "correct": 79
+            },
+            "disgust": {
+              "accepted": 17,
+              "correct": 9
+            },
+            "fear": {
+              "accepted": 37,
+              "correct": 29
+            },
+            "happiness": {
+              "accepted": 597,
+              "correct": 576
+            },
+            "neutral": {
+              "accepted": 101,
+              "correct": 77
+            },
+            "sadness": {
+              "accepted": 69,
+              "correct": 55
+            },
+            "surprise": {
+              "accepted": 170,
+              "correct": 153
+            }
+          }
+        }
+      }
+    }
+  },
+  "candidate_sha256": {
+    "model.onnx": "e1373c4b972a343590a9c5dfc39f4955e1aa2d0a1e413c40166dceb7b02fb64c",
+    "model.onnx.json": "ddf6e3714745864602cc946047938b72fdf5b091e15383e498f155528cd3aea2",
+    "policy.json": "74414610fed9fda355271793139ccbc4c80ca2bcd42079a1e920a654c336f2da"
+  },
+  "test_used": false
+}

@@ -9,12 +9,17 @@ common.face_preprocessing.prepare_face (режим модели, по умолч
   actors  — RAVDESS, 3 актёра: по актёру (02 train, 05 val, 19 test);
   fer2013 — Training -> train, PublicTest -> val, PrivateTest -> fer_private_seen
             (уже использован как test в прошлых протоколах, независимым не считается).
+  ck+48   — CK+ (лабораторные позированные выражения, кадры пика): по субъекту S### (train/val/test).
 Роли: train / val (выбор чекпоинта) / calib (температура и пороги) / test (один раз после заморозки).
 
 Запуск:
   uv run --no-sync python tools/build_finetune_dataset.py [--sources devemo actors fer] [--limit N]
-Результат (не в git): datasets/finetune_v1/{manifest.csv, classes.json, crops/...}
-Отчёт (в git):       reports/finetune_v1/{protocol.json, data_report.json}
+  # v2: строки и кропы v1 переиспользуются как есть (те же сплиты), добавляется только CK+48
+  uv run --no-sync python tools/build_finetune_dataset.py --version finetune_v2 --extend finetune_v1 --sources ck
+  # v3: + полный RAVDESS (tools/fetch_ravdess.py), сплит по актёрам зафиксирован для всех 24
+  uv run --no-sync python tools/build_finetune_dataset.py --version finetune_v3 --extend finetune_v2 --sources ravdess
+Результат (не в git): datasets/<version>/{manifest.csv, classes.json, crops/...}
+Отчёт (в git):       reports/<version>/{protocol.json, data_report.json}
 """
 from __future__ import annotations
 
@@ -58,9 +63,30 @@ DEVEMO_MAP = {"Neutral": "neutral", "Happiness": "happiness", "Surprise": "surpr
 RAVDESS_MAP = {"angry": "anger", "disgust": "disgust", "fearful": "fear", "happy": "happiness",
                "sad": "sadness", "surprised": "surprise", "calm": None}
 RAVDESS_ACTOR_SPLIT = {"02": "train", "05": "val", "19": "test"}
+# Полный RAVDESS Video_Speech (tools/fetch_ravdess.py -> $EMO_RAVDESS_DIR/Actor_XX/02-01-*.mp4).
+# Эмоция берётся из имени файла (поле EE), а не из каталога; neutral в полном наборе есть.
+RAVDESS_EMOTION_CODE = {"01": "neutral", "02": "calm", "03": "happy", "04": "sad", "05": "angry",
+                        "06": "fearful", "07": "disgust", "08": "surprised"}
+RAVDESS_FULL_MAP = {**RAVDESS_MAP, "neutral": "neutral"}
+# Сплит всех 24 актёров зафиксирован заранее (до докачки и до обучения), чтобы не зависеть от того,
+# какие архивы уже скачаны. 02/05 — как в v1; 19 — test v1/v2, уже просмотрен -> test_seen.
+# Остальные: seed RAVDESS_SPLIT_SEED, стратификация по полу (нечётный актёр — мужчина, чётный — женщина):
+# test 3М+3Ж, val 1М+2Ж (+05), остальные — train.
+RAVDESS_SPLIT_SEED = 2026122101
+RAVDESS_FULL_SPLIT = {
+    "01": "test", "02": "train", "03": "train", "04": "train", "05": "val", "06": "train",
+    "07": "train", "08": "train", "09": "train", "10": "train", "11": "val", "12": "train",
+    "13": "test", "14": "test", "15": "test", "16": "val", "17": "train", "18": "val",
+    "19": "test_seen", "20": "test", "21": "train", "22": "train", "23": "train", "24": "test",
+}
 FER_MAP = {"angry": "anger", "disgust": "disgust", "fear": "fear", "happy": "happiness",
            "neutral": "neutral", "sad": "sadness", "surprise": "surprise"}
 FER_USAGE_SPLIT = {"Training": "train", "PublicTest": "val", "PrivateTest": "fer_private_seen"}
+# CK+48 (Kaggle-вариант): 3 последних кадра каждой последовательности, нейтральных кадров нет.
+CK_MAP = {"anger": "anger", "contempt": "contempt", "disgust": "disgust", "fear": "fear",
+          "happy": "happiness", "sadness": "sadness", "surprise": "surprise"}
+CK_FRACTIONS = {"train": 0.60, "val": 0.20, "test": 0.20}
+CK_SEED = 2026121001
 DEVEMO_FRACTIONS = {"train": 0.60, "val": 0.15, "calib": 0.10, "test": 0.15}
 
 # Видео: метка относится ко всему ролику, а выражение обычно не в первых/последних кадрах.
@@ -222,6 +248,46 @@ def iter_ravdess(limit: int | None) -> Iterator[tuple[Path, Row]]:
             intensity={"01": "normal", "02": "strong"}[parts[3]])
 
 
+def ravdess_dir() -> Path:
+    return Path(os.environ.get("EMO_RAVDESS_DIR", ROOT / "datasets/RAVDESS")).resolve()
+
+
+def iter_ravdess_full(limit: int | None, known: dict[str, str]) -> Iterator[tuple[Path, Row]]:
+    """Полный RAVDESS. known: clip_id -> SHA-256 роликов, уже входящих в базовую версию (их не дублируем)."""
+    base = ravdess_dir()
+    files = sorted(base.glob("Actor_*/02-01-*.mp4"))[:limit]
+    assert files, f"нет роликов в {base}; запустите tools/fetch_ravdess.py"
+    for p in files:
+        # 02-01-EE-II-SS-RR-AA: modality(02=video-only), channel(01=speech), emotion, intensity, statement, repetition, actor
+        parts = p.stem.split("-")
+        actor = parts[6]
+        if p.stem in known:
+            # Тот же ролик уже есть (datasets/actors): проверяем, что файл идентичен, и не берём повторно.
+            assert sha256_file(p) == known[p.stem], f"{p.name} отличается от ролика базовой версии"
+            continue
+        source_label = RAVDESS_EMOTION_CODE[parts[2]]
+        yield p, Row(
+            source="ravdess", subject=f"ravdess:{actor}", clip_id=p.stem, split=RAVDESS_FULL_SPLIT[actor],
+            label=RAVDESS_FULL_MAP[source_label], source_label=source_label,
+            source_file=f"RAVDESS/{p.relative_to(base).as_posix()}", frame_index=-1, timestamp_ms=-1,
+            intensity={"01": "normal", "02": "strong"}[parts[3]],
+            extra={"statement": parts[4], "repetition": parts[5], "gender": "male" if int(actor) % 2 else "female"})
+
+
+def resplit_ravdess(rows: list[Row]) -> int:
+    """Строки RAVDESS базовой версии -> сплит RAVDESS_FULL_SPLIT. Допустимо только test -> test_seen (актёр 19)."""
+    moved = 0
+    for r in rows:
+        if r.source != "ravdess":
+            continue
+        new = RAVDESS_FULL_SPLIT[r.subject.split(":")[1]]
+        if new != r.split:
+            assert (r.split, new) == ("test", "test_seen"), f"{r.subject}: {r.split} -> {new} запрещено"
+            r.split = new
+            moved += 1
+    return moved
+
+
 def build_videos(items: Iterator[tuple[Path, Row]], cropper: Cropper, rows: list[Row], hashes: dict[str, str]) -> None:
     for path, base in items:
         hashes[base.source_file] = sha256_file(path)
@@ -262,6 +328,59 @@ def build_fer(cropper: Cropper, rows: list[Row], limit: int | None) -> None:
         rows.append(cropper.crop(buf.getvalue(), r, f"fer2013/{p.parent.name}/{p.stem}_f0.png"))
         if i % 2000 == 0:
             log.info("fer2013: %d/%d", i, len(files))
+
+
+def build_ck(cropper: Cropper, rows: list[Row], hashes: dict[str, str], limit: int | None) -> None:
+    """CK+48: 48x48 L, уже вырезанные лица -> тот же путь, что FER (upscale 256, JPEG 95, YuNet, prepare_face)."""
+    base = ROOT / "datasets/CK+48"
+    files = sorted(base.glob("*/*.png"))
+    if limit:
+        files = files[::max(len(files) // limit, 1)][:limit]
+    # S010_004_00000017.png -> субъект S010, последовательность S010_004, кадр 17
+    by_subject: dict[str, Counter] = defaultdict(Counter)
+    seq_label: dict[str, str] = {}
+    for p in files:
+        subj, seq = p.stem.split("_")[0], "_".join(p.stem.split("_")[:2])
+        if seq not in seq_label:
+            seq_label[seq] = p.parent.name
+            by_subject[subj][p.parent.name] += 1
+        assert seq_label[seq] == p.parent.name, f"последовательность {seq} в разных классах"
+    split = split_subjects(by_subject, CK_FRACTIONS, CK_SEED)
+    for p in files:
+        hashes[p.relative_to(ROOT / "datasets").as_posix()] = sha256_file(p)
+        subj, seq_no, frame = p.stem.split("_")
+        with Image.open(p) as im:
+            gray = np.asarray(im.convert("L"))
+        up = Image.fromarray(gray).convert("RGB").resize((FER_UPSCALE, FER_UPSCALE), Image.BICUBIC)
+        buf = io.BytesIO()
+        up.save(buf, "JPEG", quality=95)
+        r = Row(source="ck", subject=f"ck:{subj}", clip_id=f"{subj}_{seq_no}", split=split[subj],
+                label=CK_MAP[p.parent.name], source_label=p.parent.name,
+                source_file=p.relative_to(ROOT / "datasets").as_posix(), frame_index=int(frame), timestamp_ms=0,
+                extra={"pixel_sha256": hashlib.sha256(gray.tobytes()).hexdigest()})
+        rows.append(cropper.crop(buf.getvalue(), r, f"ck/{p.parent.name}/{p.stem}_f0.png"))
+    log.info("ck+48: %d кадров, %d субъектов", len(files), len(by_subject))
+
+
+def load_extended(version: str, out_dir: Path) -> tuple[list[Row], dict, Path]:
+    """Строки прошлой версии без пересборки: проверка SHA манифеста, crop_path -> относительно out_dir."""
+    prev_dir, prev_report = ROOT / "datasets" / version, ROOT / "reports" / version
+    protocol = json.loads((prev_report / "protocol.json").read_text(encoding="utf-8"))
+    assert sha256_file(prev_dir / "manifest.csv") == protocol["manifest_sha256"], f"{version}/manifest.csv изменён"
+    rel = Path(os.path.relpath(prev_dir, out_dir)).as_posix()
+    rows: list[Row] = []
+    with (prev_dir / "manifest.csv").open(encoding="utf-8") as f:
+        for d in csv.DictReader(f):
+            d["extra"] = json.loads(d["extra"])
+            for k in ("frame_index", "timestamp_ms", "face_px", "n_faces"):
+                d[k] = int(d[k])
+            for k in ("det_score", "agreement"):
+                d[k] = float(d[k]) if d[k] else None
+            d["label"] = d["label"] or None
+            if d["crop_path"]:
+                d["crop_path"] = f"{rel}/{d['crop_path']}"
+            rows.append(Row(**d))
+    return rows, protocol, prev_dir
 
 
 def dedupe_fer(rows: list[Row]) -> None:
@@ -305,7 +424,8 @@ def assert_no_leakage(rows: list[Row]) -> dict[str, int]:
     return {"subjects_checked": len(subj_splits), "crops_checked": len(hash_rows)}
 
 
-def write_outputs(rows: list[Row], out_dir: Path, report_dir: Path, args, hashes: dict[str, str], leak: dict) -> None:
+def write_outputs(rows: list[Row], out_dir: Path, report_dir: Path, args, hashes: dict[str, str], leak: dict,
+                  base_protocol: dict | None = None) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     report_dir.mkdir(parents=True, exist_ok=True)
     fields = [k for k in asdict(rows[0]) if k != "extra"] + ["extra"]
@@ -326,7 +446,7 @@ def write_outputs(rows: list[Row], out_dir: Path, report_dir: Path, args, hashes
             t[f"{r.source}/{r.split}"][key(r)] += 1
         return {k: dict(sorted(v.items())) for k, v in sorted(t.items())}
     report = {
-        "dataset_version": DATASET_VERSION,
+        "dataset_version": args.version,
         "manifest_sha256": manifest_sha,
         "crop_mode": args.crop_mode,
         "crops_ok_by_source_split_label": table(ok, lambda r: r.label),
@@ -343,7 +463,7 @@ def write_outputs(rows: list[Row], out_dir: Path, report_dir: Path, args, hashes
     }
     (report_dir / "data_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
     protocol = {
-        "dataset_version": DATASET_VERSION,
+        "dataset_version": args.version,
         "purpose": "Дообучение классификатора видимой мимики под домен камеры (видео) с сохранением FER2013 как дополнительного train.",
         "baseline_to_compare": "models/emotion_reliable (default) и models/emotion_consensus (variant1)",
         "classes": CLASSES,
@@ -383,8 +503,57 @@ def write_outputs(rows: list[Row], out_dir: Path, report_dir: Path, args, hashes
         ],
         "source_files_sha256": dict(sorted(hashes.items())),
         "manifest_sha256": manifest_sha,
-        "args": {"sources": args.sources, "limit": args.limit},
+        "args": {"sources": args.sources, "limit": args.limit, "extend": args.extend},
     }
+    if base_protocol is not None:
+        # Расширение: всё про прежние источники наследуется дословно, добавляются только новые.
+        protocol = {**{k: v for k, v in base_protocol.items() if k != "preregistration"},
+                    "dataset_version": args.version, "extends": {
+                        "version": args.extend, "manifest_sha256": base_protocol["manifest_sha256"],
+                        "note": "строки, сплиты и кропы прошлой версии взяты без изменений (crop_path ведёт в её каталог)"},
+                    "source_files_sha256": {**base_protocol["source_files_sha256"], **hashes},
+                    "manifest_sha256": manifest_sha,
+                    "args": {"sources": args.sources, "limit": args.limit, "extend": args.extend}}
+    if "ck" in args.sources:
+        protocol["label_mapping"]["ck"] = CK_MAP
+        protocol["preprocessing"]["ck"] = f"48x48 L -> RGB -> bicubic {FER_UPSCALE} -> JPEG 95 (как fer2013)"
+        protocol["splits"]["ck"] = {"by": "subject S###", "fractions": CK_FRACTIONS, "seed": CK_SEED,
+                                    "method": "greedy label-stratified (по последовательностям)"}
+        protocol["roles"]["test"] = protocol["roles"]["test"] + "; ck test — новый независимый holdout"
+        protocol["limitations"] = protocol["limitations"] + [
+            "CK+: позированные лабораторные выражения пиковой интенсивности, ~120 молодых людей, серые 48x48 — "
+            "далеко от домена вебкамеры; успех на CK+ не означает успеха на живом видео.",
+            "CK+48 не содержит neutral; 3 кадра на последовательность почти одинаковы (сплит по субъекту).",
+            "Пересечение CK+ с данными предобучения HSEmotion (AffectNet/VGGFace2) неизвестно.",
+        ]
+    if "ravdess" in args.sources:
+        protocol["label_mapping"]["ravdess"] = {
+            **RAVDESS_FULL_MAP, "_note": "метка из поля EE имени файла: " + json.dumps(RAVDESS_EMOTION_CODE)}
+        protocol["preprocessing"]["ravdess"] = (
+            "tools/fetch_ravdess.py: Video_Speech, только modality=02 (video-only; 01 — те же кадры со звуком); "
+            "далее как все видео. Ролики, уже бывшие в datasets/actors, не дублируются (SHA-256 сверен)")
+        protocol["splits"]["ravdess"] = {
+            "by": "actor", "assignment": RAVDESS_FULL_SPLIT, "seed": RAVDESS_SPLIT_SEED,
+            "method": "02/05 как в v1; 19 -> test_seen; остальные: seeded shuffle, стратификация по полу "
+                      "(test 3М+3Ж, val 1М+2Ж, остальные train); зафиксировано для всех 24 актёров до докачки",
+            "zip_checksums": "reports/ravdess/sources.json"}
+        protocol["roles"]["test_seen"] = ("ravdess актёр 19: был test в finetune_v1/v2 и просмотрен; "
+                                          "не независим, только для сравнения")
+        protocol["roles"]["test"] = protocol["roles"]["test"].replace(
+            "ravdess actor 19", "ravdess актёры " + ", ".join(a for a, s in RAVDESS_FULL_SPLIT.items() if s == "test"))
+        protocol["limitations"] = [x for x in protocol["limitations"] if not x.startswith("RAVDESS: всего 3")] + [
+            "RAVDESS: 24 профессиональных актёра (21–33 года, в основном белые североамериканцы), студия, "
+            "фронтальный свет, однородный фон — домен заметно чище вебкамеры.",
+            "RAVDESS Speech: актёры произносят фразу — движения рта смешаны с выражением; часть кадров окна "
+            "может быть ближе к нейтральному лицу.",
+            "RAVDESS: neutral только normal-интенсивности (4 ролика на актёра против 8 у остальных); calm исключён.",
+            "RAVDESS: позированные (acted) выражения, не спонтанные.",
+            "RAVDESS: лицензия CC BY-NC-SA 4.0 — только некоммерческое использование; веса, обученные на нём, "
+            "наследуют это ограничение.",
+            "finetune_v2 test (devemo, ck, ravdess 19) уже просмотрен; переразметка devemo/ck test — решение команды.",
+        ]
+        present = sorted({r.subject.split(":")[1] for r in rows if r.source == "ravdess" and r.status == "ok"})
+        protocol["splits"]["ravdess"]["actors_present"] = present
     (report_dir / "protocol.json").write_text(json.dumps(protocol, indent=2, ensure_ascii=False))
     print(json.dumps({k: report[k] for k in ("crops_ok_by_source_split_label", "status_counts", "leakage_check")},
                      indent=1, ensure_ascii=False))
@@ -392,12 +561,17 @@ def write_outputs(rows: list[Row], out_dir: Path, report_dir: Path, args, hashes
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--sources", nargs="+", choices=["devemo", "actors", "fer"], default=["devemo", "actors", "fer"])
+    p.add_argument("--sources", nargs="+", choices=["devemo", "actors", "fer", "ck", "ravdess"],
+                   default=["devemo", "actors", "fer"])
+    p.add_argument("--version", default=DATASET_VERSION)
+    p.add_argument("--extend", default=None, help="взять строки и кропы этой версии без пересборки (например finetune_v1)")
     p.add_argument("--crop-mode", choices=[ALIGNED, BBOX], default=ALIGNED)
     p.add_argument("--limit", type=int, default=None, help="для быстрой проверки: столько файлов из каждого источника")
-    p.add_argument("--out", type=Path, default=ROOT / "datasets" / DATASET_VERSION)
-    p.add_argument("--report", type=Path, default=ROOT / "reports" / DATASET_VERSION)
+    p.add_argument("--out", type=Path, default=None)
+    p.add_argument("--report", type=Path, default=None)
     args = p.parse_args()
+    args.out = args.out or ROOT / "datasets" / args.version
+    args.report = args.report or ROOT / "reports" / args.version
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     for noisy in ("cv_service", "common"):
         logging.getLogger(noisy).setLevel(logging.ERROR)
@@ -405,6 +579,12 @@ def main() -> None:
     cropper = Cropper(args.crop_mode, args.out)
     rows: list[Row] = []
     hashes: dict[str, str] = {}
+    base_protocol = None
+    if args.extend:
+        rows, base_protocol, _ = load_extended(args.extend, args.out)
+        prev_sources = {r.source for r in rows}
+        cli_to_source = {"devemo": "devemo", "actors": "ravdess", "fer": "fer2013", "ck": "ck"}
+        assert not {s for s in args.sources if cli_to_source.get(s) in prev_sources}, "источники прошлой версии уже включены"
     if "devemo" in args.sources:
         build_videos(iter_devemo(args.limit), cropper, rows, hashes)
     if "actors" in args.sources:
@@ -412,8 +592,16 @@ def main() -> None:
     if "fer" in args.sources:
         build_fer(cropper, rows, args.limit)
         dedupe_fer(rows)
+    if "ck" in args.sources:
+        build_ck(cropper, rows, hashes, args.limit)
+    if "ravdess" in args.sources:
+        assert "actors" not in args.sources, "actors (3 актёра) и ravdess (полный) вместе не берутся"
+        prev_hashes = base_protocol["source_files_sha256"] if base_protocol else {}
+        known = {Path(k).stem: v for k, v in prev_hashes.items() if k.startswith("actors/")}
+        log.info("ravdess: перенесено в test_seen %d строк", resplit_ravdess(rows))
+        build_videos(iter_ravdess_full(args.limit, known), cropper, rows, hashes)
     leak = assert_no_leakage(rows)
-    write_outputs(rows, args.out, args.report, args, hashes, leak)
+    write_outputs(rows, args.out, args.report, args, hashes, leak, base_protocol)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,290 @@
+{
+  "dataset_version": "finetune_v3",
+  "manifest_sha256": "6f291e824e5eb66bcb9e777de9d1156fc2b5df473147d3dd81f9f4447946bd9f",
+  "crop_mode": "yunet5_similarity_v1",
+  "crops_ok_by_source_split_label": {
+    "ck/test": {
+      "anger": 27,
+      "contempt": 12,
+      "disgust": 36,
+      "fear": 15,
+      "happiness": 42,
+      "sadness": 18,
+      "surprise": 51
+    },
+    "ck/train": {
+      "anger": 81,
+      "contempt": 30,
+      "disgust": 105,
+      "fear": 42,
+      "happiness": 120,
+      "sadness": 48,
+      "surprise": 147
+    },
+    "ck/val": {
+      "anger": 27,
+      "contempt": 12,
+      "disgust": 36,
+      "fear": 18,
+      "happiness": 45,
+      "sadness": 18,
+      "surprise": 51
+    },
+    "devemo/calib": {
+      "anger": 6,
+      "disgust": 8,
+      "happiness": 24,
+      "neutral": 128,
+      "surprise": 24
+    },
+    "devemo/test": {
+      "anger": 14,
+      "disgust": 8,
+      "happiness": 56,
+      "neutral": 184,
+      "surprise": 24
+    },
+    "devemo/train": {
+      "anger": 8,
+      "disgust": 38,
+      "happiness": 151,
+      "neutral": 700,
+      "surprise": 120
+    },
+    "devemo/val": {
+      "anger": 7,
+      "disgust": 16,
+      "happiness": 40,
+      "neutral": 184,
+      "surprise": 32
+    },
+    "fer2013/fer_private_seen": {
+      "anger": 476,
+      "disgust": 54,
+      "fear": 507,
+      "happiness": 862,
+      "neutral": 612,
+      "sadness": 574,
+      "surprise": 385
+    },
+    "fer2013/train": {
+      "anger": 3742,
+      "disgust": 349,
+      "fear": 3747,
+      "happiness": 6975,
+      "neutral": 4765,
+      "sadness": 4544,
+      "surprise": 2449
+    },
+    "fer2013/val": {
+      "anger": 461,
+      "disgust": 54,
+      "fear": 480,
+      "happiness": 885,
+      "neutral": 596,
+      "sadness": 633,
+      "surprise": 398
+    },
+    "ravdess/test": {
+      "anger": 384,
+      "disgust": 384,
+      "fear": 384,
+      "happiness": 384,
+      "neutral": 192,
+      "sadness": 384,
+      "surprise": 384
+    },
+    "ravdess/test_seen": {
+      "anger": 64,
+      "disgust": 64,
+      "fear": 64,
+      "happiness": 64,
+      "neutral": 32,
+      "sadness": 64,
+      "surprise": 64
+    },
+    "ravdess/train": {
+      "anger": 832,
+      "disgust": 832,
+      "fear": 832,
+      "happiness": 832,
+      "neutral": 416,
+      "sadness": 832,
+      "surprise": 832
+    },
+    "ravdess/val": {
+      "anger": 256,
+      "disgust": 256,
+      "fear": 256,
+      "happiness": 256,
+      "neutral": 128,
+      "sadness": 256,
+      "surprise": 256
+    }
+  },
+  "clips_ok_by_source_split_label": {
+    "ck/test": {
+      "anger": 9,
+      "contempt": 4,
+      "disgust": 12,
+      "fear": 5,
+      "happiness": 14,
+      "sadness": 6,
+      "surprise": 17
+    },
+    "ck/train": {
+      "anger": 27,
+      "contempt": 10,
+      "disgust": 35,
+      "fear": 14,
+      "happiness": 40,
+      "sadness": 16,
+      "surprise": 49
+    },
+    "ck/val": {
+      "anger": 9,
+      "contempt": 4,
+      "disgust": 12,
+      "fear": 6,
+      "happiness": 15,
+      "sadness": 6,
+      "surprise": 17
+    },
+    "devemo/calib": {
+      "anger": 1,
+      "disgust": 1,
+      "happiness": 3,
+      "neutral": 16,
+      "surprise": 3
+    },
+    "devemo/test": {
+      "anger": 2,
+      "disgust": 1,
+      "happiness": 7,
+      "neutral": 23,
+      "surprise": 3
+    },
+    "devemo/train": {
+      "anger": 1,
+      "disgust": 5,
+      "happiness": 19,
+      "neutral": 88,
+      "surprise": 15
+    },
+    "devemo/val": {
+      "anger": 1,
+      "disgust": 2,
+      "happiness": 5,
+      "neutral": 23,
+      "surprise": 4
+    },
+    "fer2013/fer_private_seen": {
+      "anger": 476,
+      "disgust": 54,
+      "fear": 507,
+      "happiness": 862,
+      "neutral": 612,
+      "sadness": 574,
+      "surprise": 385
+    },
+    "fer2013/train": {
+      "anger": 3741,
+      "disgust": 349,
+      "fear": 3747,
+      "happiness": 6975,
+      "neutral": 4764,
+      "sadness": 4544,
+      "surprise": 2449
+    },
+    "fer2013/val": {
+      "anger": 461,
+      "disgust": 54,
+      "fear": 480,
+      "happiness": 885,
+      "neutral": 596,
+      "sadness": 633,
+      "surprise": 398
+    },
+    "ravdess/test": {
+      "anger": 48,
+      "disgust": 48,
+      "fear": 48,
+      "happiness": 48,
+      "neutral": 24,
+      "sadness": 48,
+      "surprise": 48
+    },
+    "ravdess/test_seen": {
+      "anger": 8,
+      "disgust": 8,
+      "fear": 8,
+      "happiness": 8,
+      "neutral": 4,
+      "sadness": 8,
+      "surprise": 8
+    },
+    "ravdess/train": {
+      "anger": 104,
+      "disgust": 104,
+      "fear": 104,
+      "happiness": 104,
+      "neutral": 52,
+      "sadness": 104,
+      "surprise": 104
+    },
+    "ravdess/val": {
+      "anger": 32,
+      "disgust": 32,
+      "fear": 32,
+      "happiness": 32,
+      "neutral": 16,
+      "sadness": 32,
+      "surprise": 32
+    }
+  },
+  "subjects_by_source_split": {
+    "ck/test": 24,
+    "ck/train": 69,
+    "ck/val": 25,
+    "devemo/calib": 5,
+    "devemo/test": 8,
+    "devemo/train": 31,
+    "devemo/val": 7,
+    "fer2013/fer_private_seen": 3470,
+    "fer2013/train": 26569,
+    "fer2013/val": 3507,
+    "ravdess/test": 6,
+    "ravdess/test_seen": 1,
+    "ravdess/train": 13,
+    "ravdess/val": 4
+  },
+  "status_counts": {
+    "annotation_missing": 1,
+    "label_not_in_classes": 271,
+    "ok": 46285,
+    "no_face": 441,
+    "annotation_duplicate_filename": 2,
+    "dup_conflicting_label": 160,
+    "dup_of_val": 40,
+    "dup_within_split": 1061,
+    "dup_of_eval_split": 649
+  },
+  "excluded_labels": {
+    "devemo:Confusion": 79,
+    "ravdess:calm": 192
+  },
+  "leakage_check": {
+    "subjects_checked": 33739,
+    "crops_checked": 46269
+  },
+  "det_score_quantiles": [
+    0.873,
+    0.935,
+    0.955
+  ],
+  "face_px_quantiles": [
+    154.2,
+    210.0,
+    245.0
+  ]
+}
